@@ -1,0 +1,32 @@
+# Lingkungan Python & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Dokumen panduan & soal tugas besar (bukan kode proyek)
+01_Daftar_Topik_Tugas_Besar.md
+02_Rubrik_Penilaian_Tugas_Besar.md
+03_Format_dan_Kerangka_Laporan.md
+04_Kompilasi_Rumusan_Masalah_dan_Tujuan.md
+05_Konsep_Komputasi_Numerik_Mendalam.md
+topik/
+
+# Dokumen laporan Word/PDF & skrip pembangkit laporan internal
+*.docx
+~$*.docx
+*.pdf
+report/
+scripts/
+
+# Keluaran percobaan demo CLI sementara
+outputs/demo*/
+
+# Berkas sistem & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

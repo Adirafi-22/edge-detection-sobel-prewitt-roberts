@@ -1,0 +1,22 @@
+[project]
+name = "deteksi-tepi-sobel-prewitt-roberts"
+version = "1.0.0"
+description = "Implementasi dan Analisis Perbandingan Operator Diferensiasi Numerik (Sobel, Prewitt, dan Roberts) untuk Deteksi Tepi Citra Digital"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+    "pillow>=10.0.0",
+    "python-docx>=1.1.0",
+    "lxml>=5.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pymupdf>=1.24.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
