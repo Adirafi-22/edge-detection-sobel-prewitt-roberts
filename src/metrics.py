@@ -209,11 +209,14 @@ def compute_pratt_fom(
     ground_truth: np.ndarray,
     predicted: np.ndarray,
     alpha: float = 1.0 / 9.0,
+    dist_map: np.ndarray | None = None,
 ) -> float:
     """Menghitung Pratt's Figure of Merit (PFOM) pada rentang [0, 1].
 
     PFOM = (1 / max(N_ideal, N_detected)) * sum_{i=1}^{N_detected} 1 / (1 + alpha * d_i^2)
     dengan d_i adalah jarak Euclidean dari piksel tepi terdeteksi ke tepi ideal terdekat.
+    Parameter opsional dist_map memungkinkan penggunaan ulang peta jarak ground_truth
+    pada eksperimen Monte Carlo agar tidak dihitung berulang kali.
     """
     gt_mask = np.asarray(ground_truth) > 0
     pr_mask = np.asarray(predicted) > 0
@@ -227,8 +230,8 @@ def compute_pratt_fom(
     if n_ideal == 0 or n_det == 0:
         return 0.0
 
-    dist_map = euclidean_distance_transform(gt_mask)
-    d_detected = dist_map[pr_mask]
+    dm = dist_map if dist_map is not None else euclidean_distance_transform(gt_mask)
+    d_detected = dm[pr_mask]
     score_sum = float(np.sum(1.0 / (1.0 + alpha * (d_detected * d_detected))))
     return score_sum / float(max(n_ideal, n_det))
 
@@ -245,6 +248,7 @@ def compute_edge_metrics(
     ground_truth: np.ndarray,
     predicted: np.ndarray,
     tolerance_px: int = 1,
+    dist_map: np.ndarray | None = None,
 ) -> Dict[str, float]:
     """Menghitung metrik segmentasi tepi biner terhadap ground truth.
 
@@ -279,7 +283,7 @@ def compute_edge_metrics(
     exact_union = int(np.sum(gt_mask | pr_mask))
     iou_exact = exact_inter / float(exact_union) if exact_union > 0 else 0.0
 
-    pfom = compute_pratt_fom(gt_mask, pr_mask)
+    pfom = compute_pratt_fom(gt_mask, pr_mask, dist_map=dist_map)
     density = compute_edge_density(pr_mask)
 
     return {

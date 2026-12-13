@@ -132,36 +132,36 @@ def _draw_bw_arrow(
 
 def plot_fig_2_1_kernel_decomposition_bw() -> Path:
     """Gambar 2.1: Diagram hitam-putih dekomposisi separabel & respons frekuensi smoothing."""
-    fig = plt.figure(figsize=(10.5, 4.6))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0], wspace=0.22)
+    fig = plt.figure(figsize=(10.8, 4.9))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0], wspace=0.24)
 
     # Panel kiri: Diagram skematis hitam-putih struktur kernel
     ax_diag = fig.add_subplot(gs[0, 0])
     ax_diag.set_xlim(0.0, 1.0)
     ax_diag.set_ylim(0.0, 1.0)
     ax_diag.axis("off")
-    ax_diag.set_title("(a) Dekomposisi Separabel Operator Gradien", fontsize=10, fontweight="bold", pad=8)
+    ax_diag.set_title("(a) Dekomposisi Separabel Operator Gradien", fontsize=10.5, fontweight="bold", pad=8)
 
     _draw_bw_box(
-        ax_diag, 0.50, 0.84, 0.92, 0.22,
+        ax_diag, 0.50, 0.84, 0.94, 0.24,
         "Operator Sobel ($3\\times 3$, Orde $O(h^2)$)\n"
         "$G_x = [1,\\, 2,\\, 1]^T \\cdot [-1,\\, 0,\\, 1]$\n"
         "Penghalus Binomial Gaussian $[1,\\, 2,\\, 1]/4$ dan Beda Terpusat",
-        fill="#F5F5F5", fontsize=8.4,
+        fill="#F5F5F5", fontsize=9.0,
     )
     _draw_bw_box(
-        ax_diag, 0.50, 0.52, 0.92, 0.22,
+        ax_diag, 0.50, 0.52, 0.94, 0.24,
         "Operator Prewitt ($3\\times 3$, Orde $O(h^2)$)\n"
         "$G_x = [1,\\, 1,\\, 1]^T \\cdot [-1,\\, 0,\\, 1]$\n"
         "Penghalus Rata-rata Seragam $[1,\\, 1,\\, 1]/3$ dan Beda Terpusat",
-        fill="#FFFFFF", fontsize=8.4,
+        fill="#FFFFFF", fontsize=9.0,
     )
     _draw_bw_box(
-        ax_diag, 0.50, 0.20, 0.92, 0.22,
+        ax_diag, 0.50, 0.20, 0.94, 0.24,
         "Operator Roberts ($2\\times 2$, Orde $O(h)$ di simpul $(x, y)$)\n"
         "$G_x = [[1,\\, 0],\\, [0,\\, -1]],\\quad G_y = [[0,\\, 1],\\, [-1,\\, 0]]$\n"
         "Beda Maju Diagonal $45^\\circ / 135^\\circ$ Tanpa Komponen Penghalus",
-        fill="#FFFFFF", fontsize=8.4,
+        fill="#FFFFFF", fontsize=9.0,
     )
 
     # Panel kanan: Respons frekuensi fungsi transfer komponen smoothing
@@ -178,27 +178,27 @@ def plot_fig_2_1_kernel_decomposition_bw() -> Path:
     ax_freq.annotate(
         "Redaman sempurna\ndi frekuensi Nyquist",
         xy=(1.0, 0.01),
-        xytext=(0.54, 0.62),
-        fontsize=8.0,
+        xytext=(0.52, 0.62),
+        fontsize=8.5,
         bbox=dict(facecolor="white", edgecolor="none", pad=1.2),
         arrowprops=dict(arrowstyle="->", color="#000000", lw=0.95),
     )
     ax_freq.annotate(
         r"Sidelobe $1/3$",
         xy=(1.0, 1.0 / 3.0),
-        xytext=(0.74, 0.48),
-        fontsize=8.0,
+        xytext=(0.72, 0.48),
+        fontsize=8.5,
         bbox=dict(facecolor="white", edgecolor="none", pad=1.0),
         arrowprops=dict(arrowstyle="->", color="#333333", lw=0.95),
     )
 
-    ax_freq.set_title("(b) Respons Frekuensi Komponen Penghalus", fontsize=10, fontweight="bold", pad=8)
-    ax_freq.set_xlabel(r"Frekuensi Spasial Ternormalisasi ($\omega / \pi$)")
-    ax_freq.set_ylabel(r"Magnitudo Penguatan $|H_{\mathrm{smooth}}(\omega)|$")
+    ax_freq.set_title("(b) Respons Frekuensi Komponen Penghalus", fontsize=10.5, fontweight="bold", pad=8)
+    ax_freq.set_xlabel(r"Frekuensi Spasial Ternormalisasi ($\omega / \pi$)", fontsize=9.5)
+    ax_freq.set_ylabel(r"Magnitudo Penguatan $|H_{\mathrm{smooth}}(\omega)|$", fontsize=9.5)
     ax_freq.set_xlim(0.0, 1.02)
     ax_freq.set_ylim(-0.04, 1.12)
     ax_freq.grid(True, linestyle=":", linewidth=0.6, color="#BFBFBF")
-    ax_freq.legend(frameon=True, edgecolor="#000000", fontsize=7.8, loc="lower left")
+    ax_freq.legend(frameon=True, edgecolor="#000000", fontsize=8.3, loc="lower left")
 
     return _save_fig(fig, "fig_2_1_dekomposisi_kernel_bw.png")
 
@@ -378,29 +378,34 @@ def plot_fig_4_3_portrait_and_roi(datasets: Dict[str, Dict[str, Any]]) -> Path:
     # ROI Potret di area wajah & kerah helm
     py0, py1, px0, px1 = 40, 290, 115, 365
 
-    fig, axes = plt.subplots(2, 4, figsize=(10.8, 6.2))
+    fig, axes = plt.subplots(2, 4, figsize=(10.8, 7.0))
 
     axes[0, 0].imshow(gedung[ry0:ry1, rx0:rx1], cmap="gray", vmin=0, vmax=255)
-    axes[0, 0].set_title("ROI Asli Gedung Sate\n(Atap & Menara)", fontsize=8.5, fontweight="bold")
+    axes[0, 0].set_title("ROI Asli Gedung Sate\n(Atap & Menara)", fontsize=9.0, fontweight="bold", pad=6)
     axes[1, 0].imshow(potret[py0:py1, px0:px1], cmap="gray", vmin=0, vmax=255)
-    axes[1, 0].set_title("ROI Asli Potret Alami\n(Wajah & Kerah Helm)", fontsize=8.5, fontweight="bold")
+    axes[1, 0].set_title("ROI Asli Potret Alami\n(Wajah & Kerah Helm)", fontsize=9.0, fontweight="bold", pad=6)
 
     for idx, op in enumerate(SUPPORTED_OPERATORS, start=1):
         out_g = detect_edges(gedung, op, threshold=40.0, normalize_magnitude=True)
         out_p = detect_edges(potret, op, threshold=40.0, normalize_magnitude=True)
 
         axes[0, idx].imshow(out_g.binary_edge[ry0:ry1, rx0:rx1], cmap="gray", vmin=0, vmax=255)
-        axes[0, idx].set_title(f"{OP_LABELS[op]}\n(T = 40)", fontsize=8.5, fontweight="bold")
+        axes[0, idx].set_title(f"{OP_LABELS[op]}\n(T = 40)", fontsize=9.0, fontweight="bold", pad=6)
 
         axes[1, idx].imshow(out_p.binary_edge[py0:py1, px0:px1], cmap="gray", vmin=0, vmax=255)
-        axes[1, idx].set_title(f"{OP_LABELS[op]}\n(T = 40)", fontsize=8.5, fontweight="bold")
+        axes[1, idx].set_title(f"{OP_LABELS[op]}\n(T = 40)", fontsize=9.0, fontweight="bold", pad=6)
 
     for ax in axes.ravel():
         ax.set_xticks([])
         ax.set_yticks([])
 
-    fig.suptitle("Perbandingan Ketajaman dan Kontinuitas Kontur pada Area Fokus (ROI)", fontsize=10.5, fontweight="bold", y=0.99)
-    fig.tight_layout(rect=[0, 0, 1, 0.955], h_pad=2.0, w_pad=0.6)
+    fig.suptitle(
+        "Perbandingan Ketajaman dan Kontinuitas Kontur pada Area Fokus (ROI)",
+        fontsize=11.0,
+        fontweight="bold",
+        y=0.975,
+    )
+    fig.subplots_adjust(top=0.87, bottom=0.02, left=0.02, right=0.98, hspace=0.30, wspace=0.08)
     return _save_fig(fig, "fig_4_3_perbandingan_roi_alami.png")
 
 
@@ -510,7 +515,7 @@ def plot_fig_4_6_noise_metrics(results: Dict[str, Any]) -> Path:
     img_rows = results["scenario_3_noise"]["image_rows"]
     theory_rows = results["scenario_3_noise"]["noise_theory_rows"]
 
-    fig, axes = plt.subplots(1, 3, figsize=(11.4, 3.8))
+    fig, axes = plt.subplots(1, 3, figsize=(11.8, 4.1))
 
     # Panel (a): F1-Score Citra Geometris vs sigma
     for op in SUPPORTED_OPERATORS:
@@ -518,12 +523,12 @@ def plot_fig_4_6_noise_metrics(results: Dict[str, Any]) -> Path:
         sigmas = [r["sigma"] for r in rows]
         f1s = [r["f1_score"] for r in rows]
         axes[0].plot(sigmas, f1s, label=OP_LABELS[op], **OP_STYLES[op])
-    axes[0].set_title("(a) F1-Score Citra Geometris", fontsize=9.2, fontweight="bold")
-    axes[0].set_xlabel(r"Simpangan Baku Derau ($\sigma$)")
-    axes[0].set_ylabel("F1-Score (Skala 0 - 1)")
+    axes[0].set_title("(a) F1-Score Citra Geometris", fontsize=9.8, fontweight="bold")
+    axes[0].set_xlabel(r"Simpangan Baku Derau ($\sigma$)", fontsize=9.2)
+    axes[0].set_ylabel("F1-Score (Skala 0 - 1)", fontsize=9.2)
     axes[0].set_ylim(0.0, 1.05)
     axes[0].grid(True, linestyle=":", linewidth=0.6, color="#CCCCCC")
-    axes[0].legend(frameon=True, edgecolor="#111111", fontsize=7.5, loc="lower left")
+    axes[0].legend(frameon=True, edgecolor="#111111", fontsize=8.0, loc="lower left")
 
     # Panel (b): PSNR Peta Magnitudo Gedung Sate vs sigma (sigma > 0)
     for op in SUPPORTED_OPERATORS:
@@ -534,11 +539,11 @@ def plot_fig_4_6_noise_metrics(results: Dict[str, Any]) -> Path:
         sigmas = [r["sigma"] for r in rows]
         psnrs = [r["disp_psnr_vs_clean"] for r in rows]
         axes[1].plot(sigmas, psnrs, label=OP_LABELS[op], **OP_STYLES[op])
-    axes[1].set_title("(b) PSNR Magnitudo Gedung Sate", fontsize=9.2, fontweight="bold")
-    axes[1].set_xlabel(r"Simpangan Baku Derau ($\sigma$)")
-    axes[1].set_ylabel("PSNR terhadap Gradien Bersih (dB)")
+    axes[1].set_title("(b) PSNR Magnitudo Gedung Sate", fontsize=9.8, fontweight="bold")
+    axes[1].set_xlabel(r"Simpangan Baku Derau ($\sigma$)", fontsize=9.2)
+    axes[1].set_ylabel("PSNR terhadap Gradien Bersih (dB)", fontsize=9.2)
     axes[1].grid(True, linestyle=":", linewidth=0.6, color="#CCCCCC")
-    axes[1].legend(frameon=True, edgecolor="#111111", fontsize=7.5, loc="upper right")
+    axes[1].legend(frameon=True, edgecolor="#111111", fontsize=8.0, loc="upper right")
 
     # Panel (c): Diagram batang hitam-putih variansi derau putih & respons Nyquist
     ops_order = ["sobel", "prewitt", "roberts"]
@@ -757,8 +762,135 @@ def plot_fig_B_1_appendix_portrait(datasets: Dict[str, Dict[str, Any]]) -> Path:
     return _save_fig(fig, "fig_B_1_lampiran_potret_noise.png")
 
 
+def plot_fig_4_9_monte_carlo_and_noise_types(results: Dict[str, Any]) -> Path:
+    """Gambar 4.9 (Skenario 6): Monte Carlo Gaussian & Salt-and-Pepper + Interferensi Nyquist."""
+    sc6 = results["scenario_6_monte_carlo"]
+    mc_gauss = sc6["mc_gaussian"]
+    mc_sp = sc6["mc_salt_pepper"]
+    nyq_rows = sc6["nyquist_image"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 4.2))
+
+    # Panel (a): Monte Carlo Gaussian (N = 20 seed) dengan error bar +/- 1 SD
+    for op in SUPPORTED_OPERATORS:
+        rows = [r for r in mc_gauss if r["operator"] == op]
+        xs = np.array([r["sigma"] for r in rows])
+        means = np.array([r["f1_mean"] for r in rows])
+        stds = np.array([r["f1_std"] for r in rows])
+        axes[0].errorbar(
+            xs,
+            means,
+            yerr=stds,
+            capsize=3.0,
+            label=OP_LABELS[op],
+            **OP_STYLES[op],
+        )
+    axes[0].set_title(r"(a) Monte Carlo Gaussian ($N = 20$ seed)", fontsize=9.8, fontweight="bold")
+    axes[0].set_xlabel(r"Simpangan Baku Derau ($\sigma$)", fontsize=9.2)
+    axes[0].set_ylabel(r"F1-Score (Mean $\pm$ SD)", fontsize=9.2)
+    axes[0].set_ylim(0.0, 1.06)
+    axes[0].grid(True, linestyle=":", linewidth=0.6, color="#CCCCCC")
+    axes[0].legend(frameon=True, edgecolor="#111111", fontsize=8.0, loc="lower left")
+
+    # Panel (b): Monte Carlo Salt-and-Pepper (N = 20 seed) dengan error bar +/- 1 SD
+    for op in SUPPORTED_OPERATORS:
+        rows = [r for r in mc_sp if r["operator"] == op]
+        xs = np.array([r["density"] * 100.0 for r in rows])
+        means = np.array([r["f1_mean"] for r in rows])
+        stds = np.array([r["f1_std"] for r in rows])
+        axes[1].errorbar(
+            xs,
+            means,
+            yerr=stds,
+            capsize=3.0,
+            label=OP_LABELS[op],
+            **OP_STYLES[op],
+        )
+    axes[1].set_title(r"(b) Monte Carlo Salt-and-Pepper ($N = 20$)", fontsize=9.8, fontweight="bold")
+    axes[1].set_xlabel("Kerapatan Impuls (%)", fontsize=9.2)
+    axes[1].set_ylabel(r"F1-Score (Mean $\pm$ SD)", fontsize=9.2)
+    axes[1].set_ylim(0.0, 1.06)
+    axes[1].grid(True, linestyle=":", linewidth=0.6, color="#CCCCCC")
+    axes[1].legend(frameon=True, edgecolor="#111111", fontsize=8.0, loc="upper right")
+
+    # Panel (c): Interferensi Periodik Frekuensi Nyquist pada Citra Geometris (T = 25)
+    for op in SUPPORTED_OPERATORS:
+        rows = [r for r in nyq_rows if r["operator"] == op]
+        xs = np.array([r["amplitude"] for r in rows])
+        f1s = np.array([r["f1_score"] for r in rows])
+        axes[2].plot(xs, f1s, label=OP_LABELS[op], **OP_STYLES[op])
+    axes[2].set_title(r"(c) Interferensi Nyquist ($T = 25$)", fontsize=9.8, fontweight="bold")
+    axes[2].set_xlabel(r"Amplitudo Interferensi ($A$)", fontsize=9.2)
+    axes[2].set_ylabel("F1-Score Citra Geometris", fontsize=9.2)
+    axes[2].set_ylim(0.0, 1.06)
+    axes[2].grid(True, linestyle=":", linewidth=0.6, color="#CCCCCC")
+    axes[2].legend(frameon=True, edgecolor="#111111", fontsize=8.0, loc="lower left")
+
+    fig.tight_layout(w_pad=1.6)
+    return _save_fig(fig, "fig_4_9_monte_carlo_dan_ragam_derau.png")
+
+
+def plot_fig_4_10_truncation_vs_roundoff(results: Dict[str, Any]) -> Path:
+    """Gambar 4.10 (Skenario 7): Kurva 'V' galat pemotongan vs galat pembulatan."""
+    sc7 = results["scenario_7_roundoff"]
+    rows = sc7["rows"]
+    theo = sc7["theoretical_opt"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.4))
+
+    rows64 = [r for r in rows if r["precision"] == "float64"]
+    rows32 = [r for r in rows if r["precision"] == "float32"]
+
+    h64 = np.array([r["h"] for r in rows64])
+    fwd64 = np.array([r["err_forward"] for r in rows64])
+    bwd64 = np.array([r["err_backward"] for r in rows64])
+    ctr64 = np.array([r["err_central"] for r in rows64])
+
+    # Panel (a): Kurva V pada presisi float64
+    ax1.loglog(h64, fwd64, color="#595959", linestyle="--", marker="o", markersize=3.5, markevery=4, linewidth=1.6, label=r"Beda Maju $O(h)$")
+    ax1.loglog(h64, bwd64, color="#8C8C8C", linestyle=":", marker="^", markersize=3.8, markevery=4, linewidth=1.5, label=r"Beda Mundur $O(h)$")
+    ax1.loglog(h64, ctr64, color="#000000", linestyle="-", marker="s", markersize=3.5, markevery=4, linewidth=2.0, label=r"Beda Terpusat $O(h^2)$")
+
+    h_opt_f64 = theo["float64"]["h_opt_forward"]
+    h_opt_c64 = theo["float64"]["h_opt_central"]
+    ax1.axvline(h_opt_f64, color="#666666", linestyle="-.", linewidth=1.0, label=rf"$h_{{\mathrm{{opt}}}}$ Maju ($\approx {h_opt_f64:.1e}$)")
+    ax1.axvline(h_opt_c64, color="#000000", linestyle="--", linewidth=1.0, label=rf"$h_{{\mathrm{{opt}}}}$ Terpusat ($\approx {h_opt_c64:.1e}$)")
+
+    ax1.text(2e-13, 2e-2, "Dominasi Galat\nPembulatan $O(\\varepsilon/h)$", fontsize=8.0, bbox=dict(facecolor="white", edgecolor="#999999", pad=2.0))
+    ax1.text(2e-3, 1e-10, "Dominasi Galat\nPemotongan", fontsize=8.0, bbox=dict(facecolor="white", edgecolor="#999999", pad=2.0))
+
+    ax1.set_title(r"(a) Kurva 'V' Presisi Ganda IEEE 754 ($\mathrm{float64}$)", fontsize=9.8, fontweight="bold")
+    ax1.set_xlabel(r"Ukuran Langkah $h$", fontsize=9.2)
+    ax1.set_ylabel(r"Galat Absolut $|D_h f(1) - \cos(1)|$", fontsize=9.2)
+    ax1.set_ylim(1e-13, 2.0)
+    ax1.grid(True, which="both", linestyle=":", linewidth=0.55, color="#CCCCCC")
+    ax1.legend(frameon=True, edgecolor="#111111", fontsize=7.5, loc="lower left")
+
+    # Panel (b): Perbandingan float32 vs float64 untuk Beda Maju & Beda Terpusat
+    h32 = np.array([r["h"] for r in rows32])
+    fwd32 = np.array([r["err_forward"] for r in rows32])
+    ctr32 = np.array([r["err_central"] for r in rows32])
+
+    ax2.loglog(h32, fwd32, color="#808080", linestyle=":", marker="^", markersize=4.2, markevery=3, linewidth=1.7, label=r"Beda Maju ($\mathrm{float32}$)")
+    ax2.loglog(h32, ctr32, color="#404040", linestyle="--", marker="D", markersize=4.0, markevery=3, linewidth=1.9, label=r"Beda Terpusat ($\mathrm{float32}$)")
+    ax2.loglog(h64, ctr64, color="#000000", linestyle="-", marker="s", markersize=3.5, markevery=4, linewidth=2.0, label=r"Beda Terpusat ($\mathrm{float64}$)")
+
+    h_opt_c32 = theo["float32"]["h_opt_central"]
+    ax2.axvline(h_opt_c32, color="#404040", linestyle="--", linewidth=1.0, label=rf"$h_{{\mathrm{{opt}}}}$ Terpusat f32 ($\approx {h_opt_c32:.1e}$)")
+
+    ax2.set_title(r"(b) Perbandingan Presisi $\mathrm{float32}$ vs $\mathrm{float64}$", fontsize=9.8, fontweight="bold")
+    ax2.set_xlabel(r"Ukuran Langkah $h$", fontsize=9.2)
+    ax2.set_ylabel(r"Galat Absolut $|D_h f(1) - \cos(1)|$", fontsize=9.2)
+    ax2.set_ylim(1e-13, 2.0)
+    ax2.grid(True, which="both", linestyle=":", linewidth=0.55, color="#CCCCCC")
+    ax2.legend(frameon=True, edgecolor="#111111", fontsize=7.8, loc="lower left")
+
+    fig.tight_layout(w_pad=1.8)
+    return _save_fig(fig, "fig_4_10_galat_pemotongan_vs_pembulatan.png")
+
+
 def generate_all_figures(results: Dict[str, Any] | None = None) -> List[Path]:
-    """Membangkitkan seluruh 10 gambar & diagram 300 DPI ke outputs/figures/."""
+    """Membangkitkan seluruh 14 gambar & diagram 300 DPI ke outputs/figures/."""
     datasets = prepare_datasets()
     if results is None:
         json_path = METRICS_DIR / "results.json"
@@ -790,6 +922,10 @@ def generate_all_figures(results: Dict[str, Any] | None = None) -> List[Path]:
         plot_fig_4_8_performance_and_boundary(results),
         plot_fig_B_1_appendix_portrait(datasets),
     ]
+    if "scenario_6_monte_carlo" in results:
+        paths.append(plot_fig_4_9_monte_carlo_and_noise_types(results))
+    if "scenario_7_roundoff" in results:
+        paths.append(plot_fig_4_10_truncation_vs_roundoff(results))
     return paths
 
 
