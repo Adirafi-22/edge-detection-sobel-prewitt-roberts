@@ -270,3 +270,67 @@ def add_gaussian_noise(
     rng = np.random.default_rng(seed)
     noise = rng.normal(loc=0.0, scale=sigma, size=base.shape)
     return np.clip(base + noise, 0.0, MAX_INTENSITY)
+
+
+def add_salt_pepper_noise(
+    image: np.ndarray,
+    density: float,
+    seed: int = 42,
+    salt_ratio: float = 0.5,
+) -> np.ndarray:
+    """Menambahkan derau impuls salt-and-pepper secara deterministik.
+
+    Parameter:
+        image: Citra keabuan 2D masukan.
+        density: Proporsi piksel yang terkorupsi pada rentang [0, 1].
+        seed: Seed RNG deterministik.
+        salt_ratio: Proporsi piksel garam (255) terhadap total piksel terkorupsi.
+    """
+    if not (0.0 <= density <= 1.0):
+        raise ValueError(f"Kerapatan derau density harus pada [0, 1], diterima: {density}")
+    if not (0.0 <= salt_ratio <= 1.0):
+        raise ValueError(f"salt_ratio harus pada [0, 1], diterima: {salt_ratio}")
+
+    out = np.asarray(image, dtype=np.float64).copy()
+    if density == 0.0:
+        return out
+
+    rng = np.random.default_rng(seed)
+    u = rng.random(size=out.shape)
+    salt_thresh = density * salt_ratio
+    out[u < salt_thresh] = MAX_INTENSITY
+    out[(u >= salt_thresh) & (u < density)] = 0.0
+    return out
+
+
+def add_nyquist_patterned_noise(
+    image: np.ndarray,
+    amplitude: float,
+    axis: str = "vertical",
+) -> np.ndarray:
+    """Menambahkan interferensi periodik frekuensi Nyquist (-1)^y atau (-1)^x.
+
+    Digunakan untuk menguji secara langsung redaman frekuensi tinggi komponen
+    penghalus Sobel [1, 2, 1]/4 (penguatan 0 di Nyquist) terhadap Prewitt
+    [1, 1, 1]/3 (sidelobe 1/3 di Nyquist) dan Roberts (tanpa penghalus).
+    """
+    if amplitude < 0.0:
+        raise ValueError(f"Amplitudo interferensi tidak boleh negatif: {amplitude}")
+
+    base = np.asarray(image, dtype=np.float64)
+    if amplitude == 0.0:
+        return base.copy()
+
+    h_in, w_in = base.shape
+    yy, xx = np.mgrid[0:h_in, 0:w_in]
+    axis_key = axis.strip().lower()
+    if axis_key == "vertical":
+        pattern = (-1.0) ** yy
+    elif axis_key == "horizontal":
+        pattern = (-1.0) ** xx
+    elif axis_key == "checkerboard":
+        pattern = (-1.0) ** (yy + xx)
+    else:
+        raise ValueError(f"Axis tidak valid: '{axis}'. Pilih 'vertical', 'horizontal', atau 'checkerboard'.")
+
+    return np.clip(base + amplitude * pattern, 0.0, MAX_INTENSITY)

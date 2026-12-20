@@ -451,7 +451,12 @@ def _write_csv(rows: List[Dict[str, Any]], path: Path) -> None:
 
 
 def run_all_experiments() -> Dict[str, Any]:
-    """Menjalankan seluruh 5 skenario eksperimen dan menyimpan hasilnya ke disk."""
+    """Menjalankan seluruh 7 skenario eksperimen dan menyimpan hasilnya ke disk."""
+    from .experiments_extra import (
+        run_scenario_6_monte_carlo_and_noise_types,
+        run_scenario_7_truncation_vs_roundoff,
+    )
+
     METRICS_DIR.mkdir(parents=True, exist_ok=True)
     datasets = prepare_datasets()
 
@@ -460,10 +465,18 @@ def run_all_experiments() -> Dict[str, Any]:
     scenario_3 = run_scenario_3_noise_robustness(datasets)
     scenario_4 = run_scenario_4_threshold_sensitivity(datasets)
     scenario_5 = run_scenario_5_performance_and_boundary(datasets)
+    scenario_6 = run_scenario_6_monte_carlo_and_noise_types(datasets)
+    scenario_7 = run_scenario_7_truncation_vs_roundoff()
 
     import matplotlib
     import PIL
-    import docx
+
+    try:
+        import docx
+
+        docx_version: str | None = docx.__version__
+    except ImportError:
+        docx_version = None
 
     summary: Dict[str, Any] = {
         "environment": {
@@ -472,13 +485,15 @@ def run_all_experiments() -> Dict[str, Any]:
             "numpy_version": np.__version__,
             "matplotlib_version": matplotlib.__version__,
             "pillow_version": PIL.__version__,
-            "python_docx_version": docx.__version__,
+            "python_docx_version": docx_version,
         },
         "scenario_1_clean": scenario_1,
         "scenario_2_convergence": scenario_2,
         "scenario_3_noise": scenario_3,
         "scenario_4_threshold": scenario_4,
         "scenario_5_performance": scenario_5,
+        "scenario_6_monte_carlo": scenario_6,
+        "scenario_7_roundoff": scenario_7,
     }
 
     json_path = METRICS_DIR / "results.json"
@@ -495,6 +510,12 @@ def run_all_experiments() -> Dict[str, Any]:
     _write_csv(scenario_5["vectorized_scaling"], METRICS_DIR / "scenario_5_perf_scaling.csv")
     _write_csv(scenario_5["loop_vs_vectorized"], METRICS_DIR / "scenario_5_loop_vs_vec.csv")
     _write_csv(scenario_5["boundary_padding"], METRICS_DIR / "scenario_5_boundary.csv")
+    _write_csv(scenario_6["mc_gaussian"], METRICS_DIR / "scenario_6_mc_gaussian.csv")
+    _write_csv(scenario_6["mc_gaussian_paired_diff"], METRICS_DIR / "scenario_6_mc_paired_diff.csv")
+    _write_csv(scenario_6["mc_salt_pepper"], METRICS_DIR / "scenario_6_mc_salt_pepper.csv")
+    _write_csv(scenario_6["nyquist_image"], METRICS_DIR / "scenario_6_nyquist_image.csv")
+    _write_csv(scenario_6["threshold_modes"], METRICS_DIR / "scenario_6_threshold_modes.csv")
+    _write_csv(scenario_7["rows"], METRICS_DIR / "scenario_7_roundoff_vcurve.csv")
 
     return summary
 

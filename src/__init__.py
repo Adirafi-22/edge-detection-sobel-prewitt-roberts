@@ -8,6 +8,8 @@ deteksi tepi maupun konvolusi instan.
 
 from .image_io import (
     add_gaussian_noise,
+    add_nyquist_patterned_noise,
+    add_salt_pepper_noise,
     evaluate_analytical_derivatives,
     generate_analytical_field,
     generate_synthetic_geometric,
@@ -32,6 +34,8 @@ __all__ = [
     "EdgeDetectionOutput",
     "GradientResult",
     "add_gaussian_noise",
+    "add_nyquist_patterned_noise",
+    "add_salt_pepper_noise",
     "apply_threshold",
     "compute_gradient",
     "convolve2d_loop",
