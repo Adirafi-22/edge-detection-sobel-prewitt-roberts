@@ -22,11 +22,12 @@ from src.image_io import (
 )
 from src.metrics import compute_edge_density
 from src.numerical_diff import SUPPORTED_OPERATORS, detect_edges
-from src.visualization import generate_all_figures
 
 
 def cmd_run_all() -> None:
     """Menjalankan seluruh 7 skenario eksperimen dan membangkitkan semua grafik."""
+    from src.visualization import generate_all_figures
+
     print("[1/2] Menjalankan 7 skenario eksperimen komputasi numerik...")
     results = run_all_experiments()
     print("[2/2] Membangkitkan seluruh diagram dan grafik 300 DPI...")
